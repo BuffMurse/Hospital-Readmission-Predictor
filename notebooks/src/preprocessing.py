@@ -192,9 +192,13 @@ def prepare_features(X_in, log_cols=LOG_COLS):
 # ---------------------------------------------------------------------------
 # The fitted pipeline
 # ---------------------------------------------------------------------------
-def build_preprocessing_pipeline(log_cols=LOG_COLS):
+def build_preprocessing_pipeline(log_cols=LOG_COLS, dense=False):
     """Return an UNFITTED pipeline. Fit it on training data only
-    (or put it inside a model Pipeline so CV refits it on each fold)."""
+    (or put it inside a model Pipeline so CV refits it on each fold).
+
+    dense=True returns a dense array instead of a sparse matrix. Needed for
+    HistGradientBoostingClassifier and much faster for RandomForestClassifier.
+    """
     numeric_transformer = Pipeline([
         ("impute", SimpleImputer(strategy="median")),
         ("scale", StandardScaler()),
@@ -210,6 +214,7 @@ def build_preprocessing_pipeline(log_cols=LOG_COLS):
             ("cat", categorical_transformer, CATEGORICAL_FEATURES),
         ],
         remainder="drop",   # drops DROP_COLS
+        sparse_threshold=0.0 if dense else 0.3,
     )
     return Pipeline([
         ("prepare", FunctionTransformer(prepare_features, kw_args={"log_cols": log_cols})),
