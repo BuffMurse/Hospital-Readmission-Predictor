@@ -1,27 +1,3 @@
-"""Preprocessing for the 30-day hospital readmission project.
-
-This module is the single source of truth for data preparation. The
-preprocessing notebook explains and justifies each step; the modeling
-notebook imports from here so both use identical preprocessing.
-
-Typical use in the modeling notebook::
-
-    from src.preprocessing import load_dataset, split_train_test, build_preprocessing_pipeline
-
-    X, y, groups = load_dataset("data.csv")
-    X_train, X_test, y_train, y_test, groups_train = split_train_test(X, y, groups)
-
-    model = Pipeline([
-        ("prep", build_preprocessing_pipeline()),
-        ("clf", LogisticRegression(class_weight="balanced", max_iter=1000)),
-    ])
-
-    # Grouped CV inside the training set: preprocessing is refit on each fold
-    cv = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=SEED)
-    cross_validate(model, X_train, y_train, groups=groups_train, cv=cv,
-                   scoring=["recall", "precision", "f1", "average_precision"])
-"""
-
 import numpy as np
 import pandas as pd
 
