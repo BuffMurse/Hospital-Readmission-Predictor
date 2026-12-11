@@ -51,8 +51,6 @@ Each encounter includes demographics, coded admission/discharge fields, prior-ye
 | Linear SVM | 0.207 ± 0.010 | 0.664 ± 0.006 |
 | Majority-class baseline | 0.114 | 0.500 |
 
-![Model comparison](figures/model_comparison.png)
-
 **Held-out test set (used once; threshold 0.451, set for 70% recall on training data):**
 
 | Metric | CV (train) | Test | Majority baseline (test) |
@@ -94,8 +92,8 @@ pip install -r requirements.txt
 2. Run the notebooks in order, starting Jupyter from the repository root so that `from src.preprocessing import ...` works:
    - `m1_setup.ipynb` — setup and missing-value audit
    - `m2_eda.ipynb` — exploratory analysis and metric commitment
-   - `preprocessing_ben_revised.ipynb` (M3) — split, pipeline, leakage audit. Its last cell checks that `src/preprocessing.py` reproduces the notebook exactly.
-   - `M4_BenDat_revised.ipynb` (M4) — baseline, cross-validation, tuning, error analysis, test set.
+   - `m3_preprocessing.ipynb` — split, pipeline, leakage audit. Its last cell checks that `src/preprocessing.py` reproduces the notebook exactly.
+   - `m4_modeling` — baseline, cross-validation, tuning, error analysis, test set.
 3. Everything is seeded (`random_state=42`), so your numbers should match those above.
 
 ## Ethics and risks
